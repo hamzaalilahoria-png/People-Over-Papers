@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People Over Papers, Explained: How the Community Map Works</title>
+<meta name="description" content="People Over Papers in plain words: the story behind the volunteer map, where it moved after Padlet, how to read its pins, and the free legal resources it points to. An independent explainer.">
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16.5px; line-height: 1.72;
+  color: #22313D;
+  background: #EDF1F4;
+}
+a { color: #0E7C74; font-weight: 600; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.layout { display: grid; grid-template-columns: 300px 1fr; min-height: 100vh; }
+
+/* Sidebar — deep teal, sticky */
+aside.sidebar {
+  background: #07332F;
+  color: #CFE6E1;
+  padding: 34px 28px;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+}
+aside.sidebar .mark {
+  width: 46px; height: 46px; border-radius: 12px;
+  background: #12A594; color: #FFFFFF;
+  display: grid; place-items: center;
+  font-size: 23px; font-weight: 800; margin-bottom: 16px;
+}
+aside.sidebar .brand { font-size: 21px; font-weight: 800; color: #FFFFFF; line-height: 1.3; margin: 0 0 6px; }
+aside.sidebar .tag { font-size: 13.5px; color: #9CC4BC; margin: 0 0 30px; line-height: 1.55; }
+aside.sidebar nav a {
+  display: block; color: #CFE6E1; font-weight: 600; font-size: 15px;
+  padding: 9px 12px; border-radius: 8px; margin-bottom: 2px;
+}
+aside.sidebar nav a:hover { background: #0B453F; color: #FFFFFF; text-decoration: none; }
+aside.sidebar .side-note {
+  margin-top: 32px; padding-top: 20px; border-top: 1px solid #115048;
+  font-size: 13px; color: #9CC4BC; line-height: 1.6;
+}
+
+/* Content column */
+.content { padding: 44px 48px 60px; max-width: 1020px; }
+.kicker {
+  display: inline-block; font-size: 12px; font-weight: 800;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: #0E7C74; background: #DDF0EC;
+  padding: 6px 13px; border-radius: 999px; margin: 0 0 18px;
+}
+h1 { font-size: 42px; line-height: 1.18; font-weight: 800; color: #12242E;
+  letter-spacing: -.015em; margin: 0 0 14px; }
+.sub { font-size: 18.5px; color: #54687A; line-height: 1.6; margin: 0 0 30px; max-width: 680px; }
+
+.card {
+  background: #FFFFFF; border: 1px solid #DCE4EA; border-radius: 16px;
+  padding: 28px 32px; margin-bottom: 22px;
+  box-shadow: 0 1px 3px rgba(18,36,46,.05);
+}
+.card p { margin: 0 0 15px; }
+.card p:last-child { margin-bottom: 0; }
+h2 { font-size: 25px; font-weight: 800; color: #12242E; margin: 0 0 14px; line-height: 1.3; }
+h2 .no { color: #12A594; margin-right: 8px; }
+h3 { font-size: 17.5px; font-weight: 700; color: #0E7C74; margin: 24px 0 8px; }
+ul, ol { margin: 0 0 15px; padding-left: 22px; }
+li { margin-bottom: 6px; }
+.quick {
+  background: #0E7C74; color: #EAF6F3; border: none;
+}
+.quick h2 { color: #FFFFFF; }
+.quick a { color: #FFE9A8; }
+.quick p { color: #EAF6F3; }
+
+/* Report type chips */
+.chips { display: flex; flex-wrap: wrap; gap: 9px; margin: 4px 0 16px; padding: 0; list-style: none; }
+.chips li {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #F2F7F5; border: 1px solid #DCE4EA; border-radius: 999px;
+  padding: 7px 14px; font-size: 14.5px; font-weight: 600; color: #22313D; margin: 0;
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.dot.blue { background: #3B82F6; } .dot.red { background: #EF4444; }
+.dot.orange { background: #F59E0B; } .dot.purple { background: #A855F7; }
+.dot.green { background: #22C55E; }
+
+/* Steps with numbered circles */
+ol.steps { list-style: none; padding-left: 0; counter-reset: step; }
+ol.steps li { counter-increment: step; position: relative; padding-left: 46px; margin-bottom: 13px; }
+ol.steps li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 1px;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: #0E7C74; color: #FFFFFF;
+  font-size: 14.5px; font-weight: 800;
+  display: grid; place-items: center;
+}
+
+/* Table */
+table { width: 100%; border-collapse: collapse; margin: 6px 0 8px; font-size: 15px; }
+th, td { text-align: left; padding: 11px 14px; vertical-align: top; border-bottom: 1px solid #E3EAF0; }
+thead th { background: #0E7C74; color: #FFFFFF; font-weight: 700; border-bottom: none; }
+thead th:first-child { border-radius: 9px 0 0 0; }
+thead th:last-child { border-radius: 0 9px 0 0; }
+tbody tr:last-child td { border-bottom: none; }
+tbody td:first-child { font-weight: 700; color: #12242E; }
+
+/* FAQ — numbered rows */
+.faq-item { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #E3EAF0; }
+.faq-item:last-child { border-bottom: none; padding-bottom: 2px; }
+.faq-item:first-of-type { padding-top: 4px; }
+.faq-num {
+  flex: none; width: 34px; height: 34px; border-radius: 10px;
+  background: #DDF0EC; color: #0E7C74;
+  font-weight: 800; font-size: 14px; display: grid; place-items: center;
+}
+.faq-item h3 { margin: 3px 0 5px; color: #12242E; font-size: 16.5px; }
+.faq-item p { font-size: 15px; color: #42566A; margin: 0; }
+
+footer.site-footer { padding: 8px 48px 44px; max-width: 1020px; }
+footer.site-footer .inner {
+  border-top: 1px solid #D5DEE5; padding-top: 20px;
+  font-size: 13.5px; color: #71879A; line-height: 1.65;
+}
+footer.site-footer .inner p { margin: 0 0 6px; }
+footer.site-footer .fname { color: #12242E; font-weight: 800; font-size: 15px; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  aside.sidebar { position: static; height: auto; padding: 24px 22px; }
+  aside.sidebar nav a { display: inline-block; margin-right: 4px; }
+  aside.sidebar .side-note { display: none; }
+  .content { padding: 30px 20px 44px; }
+  h1 { font-size: 31px; }
+  .card { padding: 22px 20px; }
+  footer.site-footer { padding: 8px 20px 36px; }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+<div class="mark">P</div>
+<p class="brand">People Over Papers, Explained</p>
+<p class="tag">A plain-words explainer of the volunteer community map — what it is, where it went, and how to use it safely.</p>
+<nav>
+<a href="#story">The Story</a>
+<a href="#where">Where It Lives Now</a>
+<a href="#reading">Reading the Map</a>
+<a href="#using">Using It</a>
+<a href="#real-or-fake">Real or Fake?</a>
+<a href="#help">Help &amp; Rights</a>
+<a href="#faq">Questions</a>
+</nav>
+<p class="side-note">Independent explainer. This page is not the project itself and is not run by its team. The live map is hosted at iceout.org.</p>
+</aside>
+
+<div>
+<main class="content">
+
+<p class="kicker">Explainer • Updated 2026</p>
+<h1>People Over Papers, Explained: How the Community Map Works</h1>
+<p class="sub">Neighbours warning neighbours — that is the whole idea. This page explains the volunteer map in plain words: where it came from, where it moved, and how to read it without risking yourself.</p>
+
+<div class="card quick">
+<h2>The short version</h2>
+<p><a href="https://peopleoverpapers.net/">People Over Papers</a> is a free map, run entirely by volunteers, where ordinary people post sightings of immigration enforcement around the United States. It needs no account and no app. Its first home, on Padlet, was shut down in October 2025, so today the working map sits at iceout.org. Everything below is the longer story — this page is a guide only, not the project.</p>
+<p>One safety rule before anything else: a report should never carry names, faces, home addresses or number plates.</p>
+</div>
+
+<div class="card">
+<h2 id="story"><span class="no">01</span>The story behind the map</h2>
+<p>It began on TikTok. In January 2025 a creator named Celeste started gathering the enforcement sightings her followers were sending her. Another creator, Kat, had the idea that turned messages into a movement: put them all on one shared map that anyone could open.</p>
+<p>The map caught on because it answered a question thousands of families were asking every morning — is it safe to take my usual route today? A small team of roughly 50 volunteers now keeps it updated, and donations cover its costs. The name states the belief behind it: people matter more than papers.</p>
+</div>
+
+<div class="card">
+<h2 id="where"><span class="no">02</span>Where the map lives now</h2>
+<p>Short answer: iceout.org. The longer answer explains a lot of dead links. The first version of the map was built on Padlet, a public noticeboard service. In October 2025 Padlet took it down. Because the team had quietly been building a home of its own, the map was back online within hours — but every old Padlet link, bookmark and forwarded message died that day.</p>
+<p>So if a link asks you to download something, charges a fee, or lands on an empty Padlet page, it is either stale or a copycat. The safe way in is through the project's verified Linktree, which is linked from its official social accounts.</p>
+</div>
+
+<div class="card">
+<h2 id="reading"><span class="no">03</span>Reading the map like a local</h2>
+<p>Each entry starts as a short eyewitness note: what was seen, roughly where, and when. On the map it becomes a coloured pin; in the list beside the map it appears as a written entry. You can also flip the map into a heat view, which blurs individual pins into glowing patches that show where reports are clustering.</p>
+<h3>The five kinds of report</h3>
+<ul class="chips">
+<li><span class="dot blue"></span>ICE sighting</li>
+<li><span class="dot red"></span>Raid</li>
+<li><span class="dot orange"></span>Checkpoint</li>
+<li><span class="dot purple"></span>Detention site / warehouse</li>
+<li><span class="dot green"></span>Legal help &amp; resources</li>
+</ul>
+<p>Every entry also carries a status. Most say <strong>Not Confirmed</strong>, and it is worth knowing what that does and does not mean. It means no volunteer has verified the report yet. It does not mean the report is wrong — and even a Confirmed entry is a community note, not an official record. A cluster of separate reports about one place deserves more trust than a single pin, and confirmed reports deserve the most.</p>
+</div>
+
+<div class="card">
+<h2 id="using"><span class="no">04</span>Using it in five minutes</h2>
+<ol class="steps">
+<li><strong>Find your area.</strong> Type a city or neighbourhood into the search box and press Search.</li>
+<li><strong>Centre the map.</strong> Tap My location to centre on where you are standing, or drag the pin yourself. Your position is only used to centre the map and label the area.</li>
+<li><strong>Open a pin.</strong> Tapping a pin shows the full report — what was seen, the time, and its confirmation status.</li>
+<li><strong>Filter by colour.</strong> Blue marks ICE sightings, red marks raids, orange checkpoints, purple detention sites and green legal help.</li>
+<li><strong>Report carefully.</strong> Choose Submit Report, pick the type and write a few plain lines. Photos are fine only when no face, name or number plate can be seen. A volunteer reviews each report before it appears.</li>
+</ol>
+<p>Reports stick to general areas on purpose. There are no exact addresses, no names, and no live tracking of anyone.</p>
+</div>
+
+<div class="card">
+<h2 id="real-or-fake"><span class="no">05</span>Real map or copycat? A 60-second check</h2>
+<table>
+<thead>
+<tr><th>Check</th><th>The genuine map</th><th>Warning signs</th></tr>
+</thead>
+<tbody>
+<tr><td>How you arrived</td><td>Through the verified Linktree or official socials; the map itself is at iceout.org</td><td>Through a forwarded message or an advert</td></tr>
+<tr><td>Price</td><td>Free to read and free to report; funded by donations</td><td>Any charge to unlock reports</td></tr>
+<tr><td>Software</td><td>Runs in the phone browser</td><td>Pushes you to install an app file or APK</td></tr>
+<tr><td>Your details</td><td>Asks only what you saw and roughly where</td><td>Wants your name, phone number or email first</td></tr>
+<tr><td>Donations</td><td>Points to one official fundraiser</td><td>Collects money on an unfamiliar site</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="card">
+<h2><span class="no">06</span>If agents are nearby</h2>
+<p>A map can show you a pin; it cannot tell you what to do in the moment. The advice legal groups repeat is simple: stay calm, keep a distance, and do not get in the way. Note the time, the place and what you observed — those details are exactly what make a report useful later. If your area has a rapid-response hotline, call it. And learn your rights on a quiet day, not a frightening one.</p>
+<p><em>Nothing on this page is legal advice. For your own case, speak to a licensed immigration lawyer or an accredited legal aid organisation.</em></p>
+</div>
+
+<div class="card">
+<h2 id="help"><span class="no">07</span>Free help and rights resources</h2>
+<p>The project points people to the same trusted, free sources: the Immigrant Legal Resource Center's Red Cards, written to be shown at the door and printed in many languages; the ACLU's Know Your Rights pages in English and Spanish; and the immigration hotline listings kept by the National Network for Immigrant and Refugee Rights. A Spanish edition of the guide — People Over Papers en Español — repeats the same ground rules: no account, no app, and nothing personal in a report.</p>
+</div>
+
+<div class="card">
+<h2><span class="no">08</span>Where people get tripped up</h2>
+<p>Old links cause most of the confusion. Anything saved before October 2025 probably points at the Padlet page that no longer exists, and search results can place a copycat right next to the genuine map — when this guide was rechecked in October 2026, both appeared on the same results page.</p>
+<p>Reports themselves are human, with human flaws. Another agency's vehicles get mistaken for ICE. One event gets posted twice. A sighting sometimes surfaces hours after it happened, so judge a report by when the event occurred, not when it was posted. And an empty stretch of map proves nothing except that nobody has reported there yet.</p>
+</div>
+
+<div class="card">
+<h2><span class="no">09</span>The bottom line</h2>
+<p>People Over Papers is a free map built by volunteers, born on TikTok in January 2025 and now living at iceout.org after its original host removed it. Treat it as a neighbourhood signal, not a guarantee: arrive through the real link, check the time on anything you read, cross-check the important things with local groups, and keep your own reports anonymous and general. Used that way, it genuinely helps families plan a safer day.</p>
+</div>
+
+<div class="card">
+<h2 id="faq"><span class="no">10</span>Questions people ask</h2>
+
+<div class="faq-item"><div class="faq-num">Q1</div><div>
+<h3>What exactly is People Over Papers?</h3>
+<p>A free map, run by volunteers, where people anonymously post sightings of immigration enforcement in the US. It began on TikTok in January 2025 and is now hosted at iceout.org.</p>
+</div></div>
+
+<div class="faq-item"><div class="faq-num">Q2</div><div>
+<h3>What happened to the original website?</h3>
+<p>Padlet, which hosted the first map, removed it in October 2025. The team relaunched on iceout.org within hours, but the old Padlet address is gone for good.</p>
+</div></div>
+
+<div class="faq-item"><div class="faq-num">Q3</div><div>
+<h3>Is it a real project or a scam?</h3>
+<p>The project is real — volunteer-run, covered by the press, and reachable through a verified Linktree. The scam risk comes from copycats borrowing its name, which is why the route in matters.</p>
+</div></div>
+
+<div class="faq-item"><div class="faq-num">Q4</div><div>
+<h3>Does it cost anything?</h3>
+<p>No. Reading the map and filing a report are both free; donations keep the project running.</p>
+</div></div>
+
+<div class="faq-item"><div class="faq-num">Q5</div><div>
+<h3>Do I need to install an app?</h3>
+<p>No. It runs in your phone's browser, and you can pin it to your home screen if you like.</p>
+</div></div>
+
+<div class="faq-item"><div class="faq-num">Q6</div><div>
+<h3>Can I stay anonymous?</h3>
+<p>Yes — there is no account. Stay anonymous by reporting only what you saw and a general area, and by stripping location data from any photo.</p>
+</div></div>
+
+<div class="faq-item"><div class="faq-num">Q7</div><div>
+<h3>Are the reports checked?</h3>
+<p>Most are labelled Not Confirmed, meaning nobody has verified them yet. Treat them as signals, and cross-check anything important with local groups.</p>
+</div></div>
+
+</div>
+
+</main>
+
+<footer class="site-footer">
+<div class="inner">
+<p class="fname">People Over Papers, Explained</p>
+<p>An independent explainer of the community map — its story, its new home, and how to read it safely.</p>
+<p>This page is a guide only and is not the official People Over Papers project. The real community map now lives at iceout.org.</p>
+<p>© 2026 People Over Papers, Explained. All rights reserved.</p>
+</div>
+</footer>
+
+</div>
+</div>
+
+</body>
+</html>
